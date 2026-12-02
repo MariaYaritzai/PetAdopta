@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PetAdopta.Models"
+             x:Class="PetAdopta.MainPage"
+             Title="Mascotas">
+ 
+       <Grid RowDefinitions="Auto,Auto,*"
+             Padding="16"
+             RowSpacing="10">
+
+              <VerticalStackLayout Grid.Row="0"
+                                   Spacing="4">
+
+                     <Label Text="🐾 PetAdopta"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="DarkGreen"/>
+
+                     <Image Source="mascota.png"
+                            HeightRequest="200"
+                            Aspect="AspectFit"/>
+
+                     <Label Text="Encuentra a tu nuevo mejor amigo"
+                            FontSize="16"
+                            TextColor="Gray"/>
+                     <Label x:Name="LblMascotas"
+                            Text="Mascotas disponibles: 0"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="DarkGreen"/>
+
+                     <Label x:Name="LblAdoptantes"
+                            Text="Adoptantes registrados: 0"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="DarkBlue"/>
+
+                     <Label x:Name="LblEstado"
+                            Grid.Column="0"
+                            Text="Cargando..."
+                            TextColor="Gray"
+                            VerticalOptions="Center"/>
+
+              </VerticalStackLayout>
+
+
+              <Grid Grid.Row="1"
+                    ColumnDefinitions="*,Auto,Auto"
+                    ColumnSpacing="8">
+
+                     <Button Grid.Column="1"
+                             Text="+ Registrar mascota"
+                             Clicked="OnRegistrarMascotaClicked"/>
+
+                     <Button Grid.Column="2"
+                             Text="Lista de adoptantes"
+                             Clicked="OnAdoptantesClicked"/>
+              </Grid>
+
+              <CollectionView x:Name="Lista"
+                              Grid.Row="2"
+                              SelectionMode="Single"
+                              SelectionChanged="OnMascotaSeleccionada">
+
+                     <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Mascotas">
+                                   <Border Padding="12"
+                                           Margin="0,4"
+                                           StrokeShape="RoundRectangle 8">
+
+                                          <VerticalStackLayout Spacing="4">
+                                                 <Label Text="{Binding Nombre}"
+                                                        FontSize="18"
+                                                        FontAttributes="Bold"/>
+
+                                                 <Label Text="{Binding Especie}"
+                                                        TextColor="DarkGreen"/>
+
+                                                 <Label Text="{Binding Raza,
+                                                  StringFormat='Raza: {0}'}"
+                                                        TextColor="Gray"/>
+
+                                                 <Label Text="{Binding Edad,
+                                                  StringFormat='Edad: {0}'}"
+                                                        TextColor="Gray"/>
+
+                                                 <Label Text="{Binding Sexo,
+                                                  StringFormat='Sexo: {0}'}"
+                                                        TextColor="Gray"/>
+
+                                                 <Label Text="{Binding Descripcion}"
+                                                        LineBreakMode="WordWrap"/>
+                                                 <Button
+                                                        Text="Eliminar mascota"
+                                                        BackgroundColor="#FFFE7773"
+                                                        TextColor="White"
+                                                        HorizontalOptions="End"
+                                                        Clicked="OnEliminarMascotaClicked"/>
+                                          </VerticalStackLayout>
+                                   </Border>
+                            </DataTemplate>
+                     </CollectionView.ItemTemplate>
+
+                     <CollectionView.EmptyView>
+                            <Label Text="No hay mascotas registradas."
+                                   TextColor="Gray"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                     </CollectionView.EmptyView>
+              </CollectionView>
+
+       </Grid>
+</ContentPage>

@@ -1,0 +1,51 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PetAdopta.SolicitudesPage"
+             Title="Solicitud de adopción">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="12">
+
+            <Label Text="Detalle de solicitud"
+                   FontSize="24"
+                   FontAttributes="Bold"/>
+            <ProgressBar
+                x:Name="BarraProgreso"
+                Progress="0"/>
+
+            <Label
+                x:Name="LblEstado"
+                Text="Listo"/>
+
+            <Label x:Name="LblIdSolicitud"/>
+            <Label x:Name="LblMascota"/>
+            <Label x:Name="LblAdoptante"/>
+            <Label x:Name="LblFecha"/>
+            <Label x:Name="LblComentarios"/>
+
+            <Label Text="Estado de la solicitud"
+                   FontAttributes="Bold"/>
+
+            <Picker x:Name="PickerEstado"
+                    Title="Selecciona un estado">
+                <Picker.Items>
+                    <x:String>Pendiente</x:String>
+                    <x:String>Aprobada</x:String>
+                    <x:String>Rechazada</x:String>
+                    <x:String>Cancelada</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Button Text="Guardar cambios"
+                    Clicked="OnActualizarClicked"/>
+
+            <Button Text="Cancelar"
+                    Clicked="OnCancelarClicked"/>
+            <Button Text="Eliminar solicitud"
+                    x:Name="BtnEliminar"
+                    Clicked="OnEliminarClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

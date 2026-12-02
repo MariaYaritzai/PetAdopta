@@ -1,0 +1,10 @@
+<api type="debug" assembly-name="PetAdopta" mvid="2e7b803d8a9b427698b816bf88db8722">
+  <java-to-managed>
+    <entry java-name="crc641dd1d6a82ee51c60/MainActivity" managed-name="PetAdopta.MainActivity, PetAdopta" managed-type-token-id="33554443" />
+    <entry java-name="crc641dd1d6a82ee51c60/MainApplication" managed-name="PetAdopta.MainApplication, PetAdopta" managed-type-token-id="33554444" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc641dd1d6a82ee51c60/MainActivity" managed-name="PetAdopta.MainActivity, PetAdopta" managed-type-token-id="33554443" />
+    <entry java-name="crc641dd1d6a82ee51c60/MainApplication" managed-name="PetAdopta.MainApplication, PetAdopta" managed-type-token-id="33554444" />
+  </managed-to-java>
+</api>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>PetAdopta</name>
+    </assembly>
+    <members>
+        <member name="M:PetAdopta.Models.PetAdoptaContext.OnConfiguring(Microsoft.EntityFrameworkCore.DbContextOptionsBuilder)">
+            Esta configuracion es un poco diferente a la vista en clase porque
+            trabajamos una base de datos en un equipo windows
+            y la app en otro
+        </member>
+        <member name="T:PetAdopta.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="PetAdopta.RegistroMascotaPage"
+    Title="Registrar mascota">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="12">
+
+            <Label
+                Text="Registrar mascota"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                Margin="0,0,0,12" />
+
+            <Label Text="Nombre" />
+            <Entry
+                x:Name="TxtNombre"
+                Placeholder="Nombre de la mascota"
+                MaxLength="100" />
+
+            <Label Text="Especie" />
+            <Picker
+                x:Name="TxtEspecie"
+                Title="Selecciona una especie"
+                SelectedIndex="-1">
+                <Picker.Items>
+                    <x:String>Perro</x:String>
+                    <x:String>Gato</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Raza" />
+            <Entry
+                x:Name="TxtRaza"
+                Placeholder="Raza (opcional)"
+                MaxLength="100" />
+
+            <Label Text="Edad en años" />
+            <Entry
+                x:Name="TxtEdad"
+                Placeholder="Ejemplo: 2"
+                Keyboard="Numeric" />
+
+            <Label Text="Sexo" />
+            <Entry
+                x:Name="TxtSexo"
+                Placeholder="Escribe Macho o Hembra"
+                MaxLength="15" />
+
+            <Label Text="Descripción" />
+            <Editor
+                x:Name="TxtDescripcion"
+                Placeholder="Descripción (opcional)"
+                AutoSize="TextChanges"
+                MaxLength="500"
+                HeightRequest="100" />
+
+            <Button
+                Text="Guardar mascota"
+                Clicked="OnGuardarClicked" />
+
+            <Button
+                Text="Cancelar"
+                Clicked="OnCancelarClicked"
+                BackgroundColor="#777777" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

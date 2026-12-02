@@ -1,0 +1,87 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PetAdopta.Models"
+             x:Class="PetAdopta.AdoptantesPage"
+             Title="Adoptantes">
+
+    <Grid RowDefinitions="Auto,Auto,*"
+          Padding="16"
+          RowSpacing="10">
+
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="4">
+
+            <Label Text="🐾 PetAdopta"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="DarkGreen" />
+
+            <Image Source="adoptantes.png"
+                   HeightRequest="160"
+                   Aspect="AspectFit" />
+
+            <Label Text="Adoptantes registrados"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="DarkGreen" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="8">
+
+            <Label x:Name="LblEstado"
+                   Text="Cargando..."
+                   TextColor="Gray"
+                   VerticalOptions="Center" />
+
+            <Button Grid.Column="1"
+                    Text="+ Registrar adoptante"
+                    Clicked="OnRegistrarClicked" />
+        </Grid>
+
+        <CollectionView x:Name="Lista"
+                        Grid.Row="2"
+                        SelectionMode="Single"
+                        SelectionChanged="OnAdoptanteSeleccionado">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Adoptantes">
+                    <Border Padding="12"
+                            Margin="0,4"
+                            StrokeShape="RoundRectangle 8">
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Nombre}"
+                                   FontSize="18"
+                                   FontAttributes="Bold" />
+
+                            <Label Text="{Binding Telefono,
+                                                  StringFormat='Teléfono: {0}'}"
+                                   TextColor="DarkGreen" />
+
+                            <Label Text="{Binding Correo,
+                                                  StringFormat='Correo: {0}'}"
+                                   TextColor="Gray" />
+
+                            <Label Text="{Binding Direccion,
+                                                  StringFormat='Dirección: {0}'}"
+                                   TextColor="Gray" />
+
+                            <Label Text="{Binding IdAdoptante,
+                                                  StringFormat='ID: {0}'}"
+                                   TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <Label Text="No hay adoptantes registrados."
+                       TextColor="Gray"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

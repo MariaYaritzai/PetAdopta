@@ -1,0 +1,40 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PetAdopta.RegistroAdoptantePage"
+             Title="Registrar adoptante">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="12">
+
+            <Image Source="adoptantes.png"
+                   HeightRequest="180"
+                   Aspect="AspectFit" />
+
+            <Label Text="Nuevo adoptante"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <Entry x:Name="TxtNombreAdoptante"
+                   Placeholder="Nombre" />
+
+            <Entry x:Name="TxtTelefono"
+                   Placeholder="Teléfono"
+                   Keyboard="Telephone" />
+
+            <Entry x:Name="TxtCorreo"
+                   Placeholder="Correo electrónico"
+                   Keyboard="Email" />
+
+            <Entry x:Name="TxtDireccion"
+                   Placeholder="Dirección" />
+
+            <Button Text="Guardar adoptante"
+                    Clicked="OnGuardarClicked" />
+
+            <Button Text="Cancelar"
+                    Clicked="OnCancelarClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

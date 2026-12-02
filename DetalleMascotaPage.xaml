@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PetAdopta.Models"
+             x:Class="PetAdopta.DetalleMascotaPage"
+             Title="Detalle de mascota">
+
+       <Grid RowDefinitions="Auto,Auto,*,Auto,*,Auto"
+             Padding="16"
+             RowSpacing="10">
+
+              <VerticalStackLayout Grid.Row="0"
+                                   Spacing="4">
+                     <Label x:Name="LblNombre"
+                            FontSize="22"
+                            FontAttributes="Bold"/>
+
+                     <Label x:Name="LblEspecie"
+                            TextColor="DarkGreen"/>
+
+                     <Label x:Name="LblRaza"/>
+                     <Label x:Name="LblEdad"/>
+                     <Label x:Name="LblSexo"/>
+
+                     <Label x:Name="LblDescripcion"
+                            LineBreakMode="WordWrap"/>
+
+                     <Label x:Name="LblEstado"
+                            TextColor="DarkGreen"/>
+                     <Label
+                            Text="Cuidados recomendados"
+                            FontAttributes="Bold"/>
+
+                     <Label
+                            x:Name="LblCuidados"
+                            TextColor="Gray"/>
+              </VerticalStackLayout>
+
+              <Grid Grid.Row="1"
+                    ColumnDefinitions="*,Auto">
+                     <Label Text="Solicitudes de adopción"
+                            FontAttributes="Bold"/>
+
+                     <Label x:Name="LblTotalSolicitudes"
+                            Grid.Column="1"
+                            TextColor="Gray"/>
+              </Grid>
+
+              <CollectionView x:Name="ListaSolicitudes"
+                              Grid.Row="2"
+                              SelectionMode="Single"
+                              SelectionChanged="OnSolicitudSeleccionada">
+
+                     <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:SolicitudesAdopcion">
+                                   <Border Padding="10"
+                                           Margin="0,3"
+                                           StrokeShape="RoundRectangle 8">
+
+                                          <Grid ColumnDefinitions="*,Auto"
+                                                RowDefinitions="Auto,Auto,Auto"
+                                                ColumnSpacing="8"
+                                                RowSpacing="3">
+
+                                                 <Label Grid.Row="0"
+                                                        Grid.ColumnSpan="2"
+                                                        Text="{Binding IdAdoptanteNavigation.Nombre,
+                                                  StringFormat='Adoptante: {0}'}"
+                                                        FontAttributes="Bold"/>
+
+                                                 <Label Grid.Row="1"
+                                                        Text="{Binding EstadoSolicitud,
+                                                  StringFormat='Estado: {0}'}"
+                                                        TextColor="DarkGreen"/>
+
+                                                 <Label Grid.Row="1"
+                                                        Grid.Column="1"
+                                                        Text="{Binding FechaSolicitud,
+                                                  StringFormat='{0:dd/MM/yyyy}'}"
+                                                        TextColor="Gray"/>
+
+                                                 <Label Grid.Row="2"
+                                                        Grid.ColumnSpan="2"
+                                                        Text="{Binding Comentarios}"
+                                                        LineBreakMode="WordWrap"/>
+                                          </Grid>
+                                   </Border>
+                            </DataTemplate>
+                     </CollectionView.ItemTemplate>
+
+                     <CollectionView.EmptyView>
+                            <Label Text="Esta mascota no tiene solicitudes."
+                                   TextColor="Gray"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                     </CollectionView.EmptyView>
+              </CollectionView>
+
+              <Grid Grid.Row="3"
+                    ColumnDefinitions="*,Auto">
+                     <Label Text="Personas interesadas"
+                            FontAttributes="Bold"/>
+
+                     <Label x:Name="LblTotalAdoptantes"
+                            Grid.Column="1"
+                            TextColor="Gray"/>
+              </Grid>
+
+              <CollectionView x:Name="ListaAdoptantesInteresados"
+                              Grid.Row="4">
+
+                     <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Adoptantes">
+                                   <Border Padding="10"
+                                           Margin="0,3"
+                                           StrokeShape="RoundRectangle 8">
+
+                                          <VerticalStackLayout Spacing="3">
+                                                 <Label Text="{Binding Nombre}"
+                                                        FontAttributes="Bold"/>
+
+                                                 <Label Text="{Binding Direccion,
+                                                  StringFormat='Dirección: {0}'}"/>
+
+                                                 <Label Text="{Binding IdAdoptante,
+                                                  StringFormat='ID: {0}'}"
+                                                        TextColor="Gray"/>
+
+                                          </VerticalStackLayout>
+                                   </Border>
+                            </DataTemplate>
+                     </CollectionView.ItemTemplate>
+
+              </CollectionView>
+
+              <Grid Grid.Row="5"
+                    RowDefinitions="Auto,Auto,Auto"
+                    ColumnDefinitions="*,*"
+                    ColumnSpacing="8"
+                    RowSpacing="8">
+
+                     <Entry x:Name="TxtIdAdoptante"
+                            Grid.Row="0"
+                            Grid.ColumnSpan="2"
+                            Placeholder="ID del adoptante"
+                            Keyboard="Numeric"/>
+
+                     <Editor x:Name="TxtComentarios"
+                             Grid.Row="1"
+                             Grid.ColumnSpan="2"
+                             Placeholder="Comentarios"
+                             AutoSize="TextChanges"/>
+
+                     <Button Grid.Row="2"
+                             Grid.Column="0"
+                             Text="Registrar solicitud"
+                             Clicked="OnAgregarClicked"/>
+
+              </Grid>
+       </Grid>
+</ContentPage>
