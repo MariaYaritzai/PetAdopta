@@ -1,0 +1,19 @@
+
+# Carpetas de compilación
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# macOS
+.DS_Store
+
+# Archivos temporales
+*.log
+*.tmp
+
+# IDEs
+.idea/

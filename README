@@ -1,0 +1,21 @@
+# 🐾 PetAdopta
+
+### Aplicación móvil para la adopción de mascotas(Perros y Gatos)
+
+PetAdopta es una aplicación desarrollada con .NET MAUI y C#, cuyo propósito es facilitar el proceso de adopción de mascotas mediante una plataforma donde los usuarios pueden consultar mascotas disponibles, conocer sus características y gestionar solicitudes de adopción.
+
+## 📱 Características principales
+
+- **Catálogo de mascotas:** Visualización de mascotas disponibles para adopción.
+- **Detalle de mascotas:** Consulta de información específica de cada mascota.
+- **Gestión de adoptantes:** Registro y consulta de información de las personas interesadas en adoptar.
+- **Solicitudes de adopción:** Administración de solicitudes relacionadas con el proceso de adopción.
+
+## ⚙️ Requisitos para ejecutar el proyecto
+
+- Proyecto .NET 10.
+- Carga de trabajo de desarrollo de .NET MAUI.
+- Emulador de Android.
+
+Sugerencia de comando para levantar la app:
+dotnet build -t:Run -f net10.0-android
